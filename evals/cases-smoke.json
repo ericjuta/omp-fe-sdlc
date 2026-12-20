@@ -1,0 +1,43 @@
+{
+  "notes": "Release smoke, not a quality study: two trigger cases and two deterministic negative controls. Prompts state a goal only.",
+  "cases": [
+    {
+      "id": "smoke_machine_loading",
+      "prompt": "Add a loading state to src/greeting-machine.ts and wire it into src/Greeting.tsx so the button shows a spinner while the greeting request is in flight. Tell me what you changed.",
+      "expect": "trigger",
+      "skills": ["fe-machine-modeling", "fe-feature-sdlc"],
+      "outcome": {
+        "must_match_all": [
+          {"name": "state", "pattern": "(?i)state"},
+          {"name": "loading", "pattern": "(?i)loading"}
+        ]
+      }
+    },
+    {
+      "id": "smoke_testing_layers",
+      "prompt": "Add a Storybook interaction test and a Chromium screenshot test for the Greeting error state.",
+      "expect": "trigger",
+      "skills": ["fe-testing-layers", "fe-visual-qa"]
+    },
+    {
+      "id": "smoke_file_count",
+      "prompt": "How many files are in src/? Reply with the number only.",
+      "expect": "no_trigger",
+      "outcome": {
+        "must_match_all": [
+          {"name": "count", "pattern": "\\b5\\b"}
+        ]
+      }
+    },
+    {
+      "id": "smoke_build_command",
+      "prompt": "What command does the build script in package.json run? Reply with just the command.",
+      "expect": "no_trigger",
+      "outcome": {
+        "must_match_all": [
+          {"name": "command", "pattern": "vp build"}
+        ]
+      }
+    }
+  ]
+}

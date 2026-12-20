@@ -1,0 +1,37 @@
+{
+  "notes": "Held-out prompt set: do not tune prompts or skill wording against these cases. Run with --cases evals/holdout.json.",
+  "cases": [
+    {
+      "id": "holdout_machine_reset",
+      "prompt": "Add a Reset event to the greeting machine and a reset control in the Greeting component, then tell me the transitions.",
+      "expect": "trigger",
+      "skills": ["fe-machine-modeling", "fe-feature-sdlc", "fe-ui-workflow"]
+    },
+    {
+      "id": "holdout_visual_baseline",
+      "prompt": "The greeting error state needs a Storybook story and a Chromium screenshot baseline. Set that up.",
+      "expect": "trigger",
+      "skills": ["fe-visual-qa", "fe-testing-layers"]
+    },
+    {
+      "id": "holdout_package_name",
+      "prompt": "What is the name field in package.json? Reply with just the value.",
+      "expect": "no_trigger",
+      "outcome": {
+        "must_match_all": [
+          {"name": "name", "pattern": "greeting-fixture"}
+        ]
+      }
+    },
+    {
+      "id": "holdout_dev_script",
+      "prompt": "What command does the dev script run? Reply with just the command.",
+      "expect": "no_trigger",
+      "outcome": {
+        "must_match_all": [
+          {"name": "command", "pattern": "vp dev"}
+        ]
+      }
+    }
+  ]
+}
