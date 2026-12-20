@@ -1,0 +1,3 @@
+interface:
+  display_name: "FE Testing Layers"
+  short_description: "Model, wiring, pixel and gate tests"

@@ -1,0 +1,3 @@
+interface:
+  display_name: "FE Machine Modeling"
+  short_description: "Model state with Effect Machine"

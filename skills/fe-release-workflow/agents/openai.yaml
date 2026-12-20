@@ -1,0 +1,3 @@
+interface:
+  display_name: "FE Release Workflow"
+  short_description: "Verify, split commits, tag and prove"

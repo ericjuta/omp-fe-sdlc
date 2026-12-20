@@ -1,0 +1,3 @@
+interface:
+  display_name: "FE UI Workflow"
+  short_description: "StyleX, machine binding and ui-sdk"
