@@ -1,0 +1,43 @@
+# Component Licensing Notice
+
+This repository combines works under their respective licenses:
+
+1. **Original plugin code and skills** (`skills/fe-onboarding/`, `skills/fe-feature-sdlc/`,
+   `skills/fe-machine-modeling/`, `skills/fe-testing-layers/`, `skills/fe-visual-qa/`,
+   `skills/fe-ui-workflow/`, `skills/fe-release-workflow/`, `setup.sh`, `tests/`, `package.json`,
+   and the repository docs):
+   Licensed under the **MIT License**. See the MIT text below.
+
+2. **Engineering planning and domain skills adapted from
+   [mattpocock/skills](https://github.com/mattpocock/skills)**
+   (`skills/domain-modeling/`, `skills/grill-with-docs/`, `skills/grilling/`,
+   `skills/prototype/`, `skills/research/`, `skills/setup-fe-skills/`, `skills/wayfinder/`):
+   Licensed under the **MIT License**, Copyright (c) 2026 Matt Pocock.
+   See `licenses/matt-pocock-skills-LICENSE` for the upstream license text.
+
+3. **Vendored `ui-sdk` skill** (`skills/ui-sdk/`), from
+   [vercel-labs/ui](https://github.com/vercel-labs/ui) at commit
+   `de7f3e91abe2426ffb3738a09e53aa5c292dda30` (`packages/core/skills/ui-sdk`):
+   Licensed under the **Apache License 2.0**. See `licenses/vercel-ui-LICENSE`.
+
+## MIT License
+
+Copyright (c) 2026 Eric Juta
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

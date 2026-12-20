@@ -1,0 +1,60 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Python ${{ matrix.python }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.10", "3.14"]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Run tests
+        run: python -m unittest discover -s tests -v
+      - name: Install with setup.sh into a scratch directory
+        run: |
+          target="$RUNNER_TEMP/skills"
+          sh setup.sh "$target"
+          for skill in skills/*; do
+            name="$(basename "$skill")"
+            test -f "$target/$name/SKILL.md"
+          done
+
+  package:
+    name: Packed package
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - name: Pack and check contents
+        run: |
+          npm pack --pack-destination "$RUNNER_TEMP"
+          mkdir "$RUNNER_TEMP/pkg"
+          tar -xzf "$RUNNER_TEMP"/*.tgz -C "$RUNNER_TEMP/pkg"
+          cd "$RUNNER_TEMP/pkg/package"
+          for skill in skills/*; do
+            test -f "$skill/SKILL.md"
+          done
+          test -f LICENSE
+          test -f licenses/matt-pocock-skills-LICENSE
+          test -f licenses/vercel-ui-LICENSE
+          if find . -name __pycache__ -o -type l | grep -q .; then
+            echo "package contains bytecode or symlinks" >&2
+            exit 1
+          fi
+          node -e 'const p=require("./package.json"); if (typeof p.omp !== "object") process.exit(1)'

@@ -1,0 +1,27 @@
+{
+	"name": "@ericjuta/omp-fe-sdlc",
+	"version": "0.1.0",
+	"description": "Oh My Pi plugin: generic front-end SDLC skills for machine-modeled React apps (Effect Machine, StyleX, ui-sdk, Storybook, Vitest browser layers, visual QA, release workflow) plus planning and domain-modeling skills",
+	"license": "(MIT AND Apache-2.0)",
+	"type": "module",
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/ericjuta/omp-fe-sdlc.git"
+	},
+	"homepage": "https://github.com/ericjuta/omp-fe-sdlc#readme",
+	"bugs": {
+		"url": "https://github.com/ericjuta/omp-fe-sdlc/issues"
+	},
+	"keywords": ["omp", "oh-my-pi", "omp-plugin", "skill", "frontend", "sdlc", "effect-machine", "stylex", "ui-sdk", "storybook", "vitest"],
+	"files": [
+		"skills",
+		"licenses",
+		"README.md",
+		"CHANGELOG.md",
+		"LICENSE"
+	],
+	"scripts": {
+		"test": "python3 -m unittest discover -s tests -v"
+	},
+	"omp": {}
+}
