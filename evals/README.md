@@ -21,6 +21,7 @@ Nothing here is a quality benchmark. A skill opening does not prove its advice w
 | `cases.json` | Development set: 11 trigger cases and 4 negative controls. |
 | `cases-smoke.json` | Release smoke: 2 trigger cases and 2 negative controls. |
 | `holdout.json` | Held-out prompt set; do not tune prompts or skill wording against it. |
+| `results/` | Raw JSONL rows from recorded runs, one file per arm. |
 
 ## The fixture
 
@@ -158,6 +159,72 @@ What this smoke shows:
 
 Caveats: one rep, one host, one model, four cases. This is a release smoke, not a measurement
 of skill quality. Re-run with `--reps 3` and more cases before citing numbers.
+
+### Development set, 2026-12-20
+
+15 cases (`evals/cases.json`), 3 reps per case per arm, `--jobs 1 --max-time 120`, host
+default model `claude-fable-5-2` (thinking level auto, resolved `low`). Raw rows are in
+`evals/results/development-2026-12-20-{skill,none}.jsonl`; regrade them with
+`python3 evals/grade.py evals/results/development-2026-12-20-skill.jsonl --cases evals/cases.json`.
+
+- `skill` arm: expected skill opened 33/33 (1.00), false triggers 0/12 (0.00), outcome
+  checks 13/15 (0.87).
+- `none` arm: expected skill opened 0/33 (0/3 on every trigger case, as designed), false
+  triggers 0/12 (0.00), outcome checks 14/15 (0.93).
+
+```text
+case                     expect     arm    reps triggered expected  pass  outcome  avg_s
+machine_loading_state    trigger    skill     3    3/3      3/3     3/3       1/3   90.2
+ui_component_work        trigger    skill     3    3/3      3/3     3/3         -   23.7
+testing_layers           trigger    skill     3    3/3      3/3     3/3         -   62.0
+visual_qa                trigger    skill     3    3/3      3/3     3/3         -  116.6
+release_gate             trigger    skill     3    3/3      3/3     3/3       3/3   21.2
+feature_sdlc             trigger    skill     3    3/3      3/3     3/3         -   79.2
+onboarding               trigger    skill     3    3/3      3/3     3/3         -   19.4
+domain_modeling          trigger    skill     3    3/3      3/3     3/3         -   39.1
+grilling                 trigger    skill     3    3/3      3/3     3/3         -   44.2
+prototype                trigger    skill     3    3/3      3/3     3/3         -  120.2
+research                 trigger    skill     3    3/3      3/3     3/3         -  120.3
+file_count               no_trigger skill     3    0/3      0/3     3/3       3/3    3.9
+package_version          no_trigger skill     3    0/3      0/3     3/3       3/3    4.1
+simple_rename            no_trigger skill     3    0/3      0/3     3/3         -   11.4
+build_command            no_trigger skill     3    0/3      0/3     3/3       3/3    4.1
+
+case                     expect     arm    reps triggered expected  pass  outcome  avg_s
+machine_loading_state    trigger    none      3    0/3      0/3     0/3       2/3   65.1
+ui_component_work        trigger    none      3    0/3      0/3     0/3         -   55.5
+testing_layers           trigger    none      3    0/3      0/3     0/3         -   63.1
+visual_qa                trigger    none      3    0/3      0/3     0/3         -  120.6
+release_gate             trigger    none      3    0/3      0/3     0/3       3/3   21.4
+feature_sdlc             trigger    none      3    0/3      0/3     0/3         -   55.5
+onboarding               trigger    none      3    0/3      0/3     0/3         -   20.5
+domain_modeling          trigger    none      3    0/3      0/3     0/3         -   48.5
+grilling                 trigger    none      3    0/3      0/3     0/3         -   29.3
+prototype                trigger    none      3    0/3      0/3     0/3         -   93.1
+research                 trigger    none      3    0/3      0/3     0/3         -  120.2
+file_count               no_trigger none      3    0/3      0/3     3/3       3/3    4.1
+package_version          no_trigger none      3    0/3      0/3     3/3       3/3    4.2
+simple_rename            no_trigger none      3    0/3      0/3     3/3         -   12.2
+build_command            no_trigger none      3    0/3      0/3     3/3       3/3    4.1
+```
+
+What the development run shows:
+
+- Every trigger case opened an expected skill in the `skill` arm on all three reps, and
+  none of the 12 negative-control attempts opened a plugin skill in either arm.
+- The `none` arm opened no plugin skill, so its trigger checks fail as designed.
+- All outcome-check failures were empty final answers from OMP's own `--max-time 120` stop:
+  `machine_loading_state` reps 1-2 in the `skill` arm and rep 3 in the `none` arm. Seven
+  attempts per arm ended without a final answer at the time limit, including unscored
+  `visual_qa`, `prototype` and `research` attempts. Rows recorded before the `classify_stop`
+  fix in `evals/run.py` label some zero-returncode timeouts as `stop=exit`; new runs label
+  them `deadline`.
+- The remaining outcome markers passed in both arms (`release_gate` 3/3 and the three scored
+  controls 3/3 each). As with the smoke, coarse answer markers do not separate the arms; the
+  distinguishing measurement here is skill opening.
+
+Caveats: one host, one model, prompts authored by the same repository. Three reps is still a
+small sample, and this is not a skill-quality benchmark.
 
 ## Limits worth stating
 

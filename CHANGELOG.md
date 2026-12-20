@@ -3,6 +3,18 @@
 All notable changes to this project are recorded here. Versions follow
 [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Added
+
+- Development-set eval results (15 cases, 3 reps, `skill` and `none` arms) under
+  `evals/results/`, with the measured tables in `evals/README.md`.
+
+### Fixed
+
+- `evals/run.py` now labels OMP `--max-time` exits with returncode 0 and no final
+  answer as `deadline` instead of `exit`.
+
 ## [0.1.0] - 2026-12-20
 
 ### Added

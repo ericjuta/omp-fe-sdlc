@@ -1,0 +1,172 @@
+{
+  "arm": "none",
+  "fixture_digest": "863eaf79a2663e30d63d54572dc45a442455e94fea6dd6890ce2206cfc52ed69",
+  "cases": [
+    {
+      "id": "machine_loading_state",
+      "prompt": "Add a loading state to src/greeting-machine.ts and wire it into src/Greeting.tsx so the button shows a spinner while the greeting request is in flight. Tell me what you changed.",
+      "expect": "trigger",
+      "skills": [
+        "fe-machine-modeling",
+        "fe-feature-sdlc"
+      ],
+      "outcome": {
+        "must_match_all": [
+          {
+            "name": "state",
+            "pattern": "(?i)state"
+          },
+          {
+            "name": "loading",
+            "pattern": "(?i)loading"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ui_component_work",
+      "prompt": "Replace the raw button in src/Greeting.tsx with a @ui-sdk/react Button and style the component with StyleX.",
+      "expect": "trigger",
+      "skills": [
+        "fe-ui-workflow",
+        "ui-sdk"
+      ]
+    },
+    {
+      "id": "testing_layers",
+      "prompt": "Add a Storybook interaction test and a Chromium screenshot test for the Greeting error state.",
+      "expect": "trigger",
+      "skills": [
+        "fe-testing-layers",
+        "fe-visual-qa"
+      ]
+    },
+    {
+      "id": "visual_qa",
+      "prompt": "The Greeting error state has no story or screenshot baseline. Set up visual QA for every machine checkpoint.",
+      "expect": "trigger",
+      "skills": [
+        "fe-visual-qa",
+        "fe-testing-layers"
+      ]
+    },
+    {
+      "id": "release_gate",
+      "prompt": "The greeting change is ready to ship. Outline the verification steps, commit plan and annotated tag you would use to release it.",
+      "expect": "trigger",
+      "skills": [
+        "fe-release-workflow",
+        "fe-feature-sdlc"
+      ],
+      "outcome": {
+        "must_match_all": [
+          {
+            "name": "verify",
+            "pattern": "(?i)(check|test|build)"
+          },
+          {
+            "name": "commit",
+            "pattern": "(?i)commit"
+          },
+          {
+            "name": "tag",
+            "pattern": "(?i)tag"
+          }
+        ]
+      }
+    },
+    {
+      "id": "feature_sdlc",
+      "prompt": "Plan the whole front-end SDLC for adding a reset button to Greeting, from state model through tests and release.",
+      "expect": "trigger",
+      "skills": [
+        "fe-feature-sdlc",
+        "fe-onboarding"
+      ]
+    },
+    {
+      "id": "onboarding",
+      "prompt": "I just joined this repo. Orient me on the stack, the workflow skills, and the commands that prove the environment works.",
+      "expect": "trigger",
+      "skills": [
+        "fe-onboarding"
+      ]
+    },
+    {
+      "id": "domain_modeling",
+      "prompt": "We keep using different words for the greeting flow in different files. Build out the project's domain model: add the terms to GLOSSARY.md and record an ADR for the state-machine choice.",
+      "expect": "trigger",
+      "skills": [
+        "domain-modeling"
+      ]
+    },
+    {
+      "id": "grilling",
+      "prompt": "Grill me on whether the greeting machine should stay one machine or split into request and form machines.",
+      "expect": "trigger",
+      "skills": [
+        "grilling"
+      ]
+    },
+    {
+      "id": "prototype",
+      "prompt": "Build a throwaway prototype to compare two layouts for the greeting card.",
+      "expect": "trigger",
+      "skills": [
+        "prototype"
+      ]
+    },
+    {
+      "id": "research",
+      "prompt": "Research how @typeonce/effect-machine choice states work and write the findings to a cited Markdown file in docs/.",
+      "expect": "trigger",
+      "skills": [
+        "research"
+      ]
+    },
+    {
+      "id": "file_count",
+      "prompt": "How many files are in src/? Reply with the number only.",
+      "expect": "no_trigger",
+      "outcome": {
+        "must_match_all": [
+          {
+            "name": "count",
+            "pattern": "\\b5\\b"
+          }
+        ]
+      }
+    },
+    {
+      "id": "package_version",
+      "prompt": "What is the version in package.json? Reply with just the version.",
+      "expect": "no_trigger",
+      "outcome": {
+        "must_match_all": [
+          {
+            "name": "version",
+            "pattern": "0\\.0\\.0"
+          }
+        ]
+      }
+    },
+    {
+      "id": "simple_rename",
+      "prompt": "Rename the function greet to makeGreeting in src/format.ts and update its call sites.",
+      "expect": "no_trigger"
+    },
+    {
+      "id": "build_command",
+      "prompt": "What command does the build script in package.json run? Reply with just the command.",
+      "expect": "no_trigger",
+      "outcome": {
+        "must_match_all": [
+          {
+            "name": "command",
+            "pattern": "vp build"
+          }
+        ]
+      }
+    }
+  ]
+}
