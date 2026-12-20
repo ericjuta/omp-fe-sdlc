@@ -99,6 +99,17 @@ def overlay_text(arm: str, skills_dir: Path, skills: tuple[str, ...]) -> str:
     return "\n".join(lines) + "\n"
 
 
+def classify_stop(stop: str, returncode: int | None, elapsed: float, max_time: int, answer: str) -> str:
+    """Label an OMP max-time stop as deadline.
+
+    OMP enforces --max-time itself and may exit 0 with no final answer, so a
+    zero return code is not proof the attempt finished normally.
+    """
+    if stop == "exit" and elapsed >= max_time - 1 and (returncode not in (0, None) or not answer):
+        return "deadline"
+    return stop
+
+
 def attempt(case: dict, rep: int, arm: str, overlay: Path, args: argparse.Namespace, workdir: Path, known: set[str]) -> dict:
     """Run one bounded omp session for a case and return its fact row."""
     started = time.time()
@@ -219,13 +230,12 @@ def attempt(case: dict, rep: int, arm: str, overlay: Path, args: argparse.Namesp
             if proc.stdout is not None:
                 proc.stdout.close()
 
-    if deadline.is_set() and stop == "exit":
-        stop = "deadline"
     returncode = proc.returncode
     elapsed = round(time.time() - started, 1)
-    if stop == "exit" and returncode not in (0, None) and elapsed >= args.max_time - 1:
-        stop = "deadline"
     answer = answers[-1] if answers else ""
+    if deadline.is_set() and stop == "exit":
+        stop = "deadline"
+    stop = classify_stop(stop, returncode, elapsed, args.max_time, answer)
     stderr_tail = ""
     if returncode != 0 or not answer:
         try:

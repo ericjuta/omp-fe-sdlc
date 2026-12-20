@@ -130,6 +130,14 @@ class EvalHarnessTests(unittest.TestCase):
         )
         self.assertFalse(wrong_answer["outcome_pass"])
 
+    def test_classify_stop_marks_omp_max_time_exits_as_deadline(self) -> None:
+        self.assertEqual(run.classify_stop("exit", 0, 120.2, 120, ""), "deadline")
+        self.assertEqual(run.classify_stop("exit", 0, 124.6, 120, ""), "deadline")
+        self.assertEqual(run.classify_stop("exit", 1, 120.1, 120, ""), "deadline")
+        self.assertEqual(run.classify_stop("exit", 0, 118.0, 120, ""), "exit")
+        self.assertEqual(run.classify_stop("exit", 0, 120.5, 120, "final answer"), "exit")
+        self.assertEqual(run.classify_stop("max_calls", 0, 120.5, 120, ""), "max_calls")
+
     def test_preflight_runs_without_omp(self) -> None:
         result = subprocess.run(
             [
