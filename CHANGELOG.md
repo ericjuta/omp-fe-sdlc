@@ -17,3 +17,7 @@ All notable changes to this project are recorded here. Versions follow
   `de7f3e91abe2426ffb3738a09e53aa5c292dda30`.
 - OMP plugin manifest, README, component licensing notice, `setup.sh` installer,
   packaging tests, and CI workflow.
+- Diátaxis-style `docs/` set: tutorial, install/release/eval how-tos, skill and
+  reference-stack references, package layout, and rationale.
+- `evals/` harness with a deterministic fixture, development/smoke/holdout case sets,
+  bounded `omp` runner for `skill` and `none` arms, and an offline trigger/outcome grader.

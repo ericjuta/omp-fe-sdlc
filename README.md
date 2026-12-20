@@ -54,6 +54,12 @@ For other agents (Claude Code, Codex, Cursor), copy the skills into a skills dir
 sh setup.sh ~/.agents/skills
 ```
 
+## Documentation
+
+Full documentation lives in [docs/README.md](docs/README.md): a tutorial, install and
+release how-to guides, skill and reference-stack references, and the rationale for the
+machine-first workflow.
+
 ## Reference stack
 
 The `fe-*` skills assume the following stack and map their commands to the project's
@@ -73,7 +79,9 @@ The `fe-*` skills assume the following stack and map their commands to the proje
 ```
 skills/         one directory per skill, each with SKILL.md (and references)
 licenses/       upstream license texts for vendored skills
-tests/          packaging and generic-content checks (Python stdlib)
+docs/           tutorial, how-to guides, reference and explanation
+evals/          deterministic fixture, case sets, skill-trigger runner and offline grader
+tests/          packaging, docs-link and eval-harness checks (Python stdlib)
 setup.sh        install skills into a skills directory for other agents
 package.json    OMP plugin manifest (the "omp" object marks it as a plugin)
 CHANGELOG.md    release history
@@ -88,8 +96,8 @@ python3 -m unittest discover -s tests -v
 ```
 
 The tests check the plugin manifest, skill discovery layout, frontmatter and version
-consistency, packed files, install pin, and that no project-specific references leaked
-into the generic skills.
+consistency, packed files, install pin, docs links, that no project-specific references
+leaked into the generic skills, and that the eval harness works without model access.
 
 ## Licence and attribution
 

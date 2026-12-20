@@ -139,6 +139,32 @@ class OmpPluginPackagingTests(unittest.TestCase):
                     target = REPO_ROOT / "skills" / name / subpath.lstrip("/")
                     self.assertTrue(target.exists(), f"{path.relative_to(REPO_ROOT)} references missing {target}")
 
+    def test_docs_links_resolve(self) -> None:
+        # Every relative Markdown link in README and docs must point at a tracked file.
+        link = re.compile(r"\[[^\]]*\]\(([^)]+)\)")
+        pages = [REPO_ROOT / "README.md", *sorted((REPO_ROOT / "docs").rglob("*.md"))]
+        for path in pages:
+            text = path.read_text(encoding="utf-8")
+            for target in link.findall(text):
+                target = target.strip().split()[0]
+                if target.startswith(("http://", "https://", "mailto:", "#")):
+                    continue
+                target = target.split("#", 1)[0]
+                if not target:
+                    continue
+                resolved = (path.parent / target).resolve()
+                self.assertTrue(
+                    resolved.exists(),
+                    f"{path.relative_to(REPO_ROOT)} links to missing {target}",
+                )
+        readme = (REPO_ROOT / "README.md").read_text(encoding="utf-8")
+        self.assertIn("docs/README.md", readme)
+
+    def test_docs_reference_lists_every_skill(self) -> None:
+        reference = (REPO_ROOT / "docs" / "reference" / "skills.md").read_text(encoding="utf-8")
+        for name in SKILLS:
+            self.assertIn(f"`{name}`", reference, f"docs/reference/skills.md missing {name}")
+
     def test_setup_script_installs_all_skills(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             target = Path(tmp) / "skills"
